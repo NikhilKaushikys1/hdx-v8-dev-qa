@@ -1,0 +1,2638 @@
+{
+  "fetched_at": "2026-03-17T04:04:19.496860+00:00",
+  "table_count": 12,
+  "schema": {
+    "akamai.custom": {
+      "database": "akamai",
+      "table": "custom",
+      "engine": "TurbineStorage",
+      "columns": [
+        {
+          "name": "API",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "API_N1_compute",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "API_N1_utilization",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "API_N2_compute",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "API_N2_utilization",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "API_im_bits",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "CW-IN",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "CW-SG",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "CW_IN",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "CW_IN_Load",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "CW_IN_V18_Load",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "CW_IN_limit",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "CW_SG",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "CW_SG_Load",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "CW_SG_V18_Load",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "CW_SG_limit",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "Media-Jio",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "Media-NonJio",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "Media_Jio",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "Media_Jio_bits_utilization",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "Media_NonJio",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "Media_NonJio_bits_utilization",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "Media_multicdn",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "Media_multicdn_utilization",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "Time",
+          "type": "DateTime"
+        }
+      ],
+      "time_column": "Time",
+      "col_count": 25
+    },
+    "akamai.custom_link_data": {
+      "database": "akamai",
+      "table": "custom_link_data",
+      "engine": "TurbineStorage",
+      "columns": [
+        {
+          "name": "BOM-BOM-Link1",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "BOM-BOM-Link2",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "BOM-BOM-Link3",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "CHN-CHN-Link1",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "CHN-CHN-Link2",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "MUM-CHN-Link1",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "MUM-CHN-Link2",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "MUM-CHN-Link3",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Time",
+          "type": "DateTime"
+        },
+        {
+          "name": "catchall",
+          "type": "Map(String, Nullable(String))"
+        }
+      ],
+      "time_column": "Time",
+      "col_count": 10
+    },
+    "akamai.logs": {
+      "database": "akamai",
+      "table": "logs",
+      "engine": "TurbineStorage",
+      "columns": [
+        {
+          "name": "CW",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "CloudWrapper_ASN",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "CloudWrapper_DNSLookupTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "CloudWrapper_GeoInfo",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "CloudWrapper_IP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "CloudWrapper_RequestEndTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "CloudWrapper_RequestID",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "CloudWrapper_TurnAroundTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "CwRegion",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "DS",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "EdgeRegion",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Edge_ASN",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Edge_DNSLookupTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Edge_GeoInfo",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Edge_IP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Edge_RequestEndTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Edge_RequestID",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Edge_TurnAroundTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "ErrorType",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Failover",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "FwError",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "GRN",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "GRN_all",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "OSRegion",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Origin_ASN",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Origin_DNSLookupTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Origin_GeoInfo",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Origin_IP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Origin_RequestEndTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Origin_RequestID",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Origin_TurnAroundTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "ParentRegion",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Parent_ASN",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Parent_DNSLookupTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Parent_GeoInfo",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Parent_IP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Parent_RequestEndTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Parent_RequestID",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Parent_TurnAroundTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Peer_ASN",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Peer_DNSLookupTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Peer_GeoInfo",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Peer_IP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Peer_RequestEndTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Peer_RequestID",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Peer_TurnAroundTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Platform",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Serial",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Slot",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "UA",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "XPlatform",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "accLang",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "asn",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "billingRegion",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "breadcrumbs",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "brotliStatus",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "bytes",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cacheStatus",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "cacheable",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "city",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cliIP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_buffer_length",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_buffer_starvation",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "cmcd_content_id",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_deadline",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_encoded_bitrate",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_measured_throughput",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_next_object_requests",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_next_range_request",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_object_duration",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_object_type",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_playback_duration",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_playback_rate",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "cmcd_requested_max_throughput",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_session_id",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_startup",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "cmcd_stream_type",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_streaming_format",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_top_bitrate",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_version",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "cookie",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "country",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cp",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "customField",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "dnsLookupTimeMSec",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "edgeAttempts",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "edgeIP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "errorCode",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "ewExecutionInfo",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "ewUsageInfo",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "fileSizeBucket",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "has_OriginIP",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "has_ParentIP",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "isMidgress",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "isOrigin",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "is_cloud_wrapper",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "is_live",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "language",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "lastByte",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "latency",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "maxAgeSec",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "objSize",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "originContentLen",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "overheadBytes",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "proto",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "queryStr",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "range",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "referer",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "region",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "reqEndTimeMSec",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "reqHost",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "reqId",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "reqMethod",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "reqPath",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "reqPort",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "reqTimeSec",
+          "type": "DateTime64(3)"
+        },
+        {
+          "name": "rspContentLen",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "rspContentType",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "secondary_workflow",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "securityRules",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "serverCountry",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "ssai_cache",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "state",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "statusCode",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "streamId",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "timeToFirstByte",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "tlsOverheadTimeMSec",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "tlsVersion",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "totalBytes",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "transferTimeMSec",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "turnAroundTimeMSec",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "uncompressedSize",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "unknown",
+          "type": "Map(String, Nullable(String))"
+        },
+        {
+          "name": "version",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "workflow",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "xForwardedFor",
+          "type": "Nullable(String)"
+        }
+      ],
+      "time_column": "reqTimeSec",
+      "col_count": 137
+    },
+    "akamai.origin_encoder": {
+      "database": "akamai",
+      "table": "origin_encoder",
+      "engine": "TurbineStorage",
+      "columns": [
+        {
+          "name": "StartTime",
+          "type": "DateTime"
+        },
+        {
+          "name": "event",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "fARL",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "fContentType",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "fDNSTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "fFwdHostname",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "fFwdServerIP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "fHTTPMethod",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "fIngestServerIP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "fLanguage",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "fObjSize",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "fRET",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "fSSLTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "fStatusCode",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "fTaTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "fXferTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "f_id",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "rARL",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "rClientIP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "rContentType",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "rHTTPMethod",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "rHostHeader",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "rIngestServerIP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "rLanguage",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "rObjSize",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "rRET",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "rSSLTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "rStatusCode",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "rStreamId",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "rTaTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "rXferTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "r_id",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "requestID",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "unknown",
+          "type": "Map(String, Nullable(String))"
+        }
+      ],
+      "time_column": "StartTime",
+      "col_count": 34
+    },
+    "akamai.origin_other": {
+      "database": "akamai",
+      "table": "origin_other",
+      "engine": "TurbineStorage",
+      "columns": [
+        {
+          "name": "StartTime",
+          "type": "DateTime"
+        },
+        {
+          "name": "fLanguage",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "f_altHostName",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "f_bytesRecv",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "f_bytesSent",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "f_connectTime_sec",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "f_cpcode",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "f_dnsLookupTime_sec",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "f_forwardIP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "f_forwardUrl",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "f_id",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "f_method",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "f_recvTime_sec",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "f_responseTime_sec",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "f_sendTime_sec",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "f_status",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "f_totalTime_sec",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "language",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "rLanguage",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "rStreamId",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "r_bytesRecv",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "r_bytesSent",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "r_clientIP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "r_cpcode",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "r_id",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "r_method",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "r_recvTime_sec",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "r_requestUrl",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "r_sendTime_sec",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "r_status",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "r_totalTime_sec",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "r_turnaroundTime_sec",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "requestID",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "unknown",
+          "type": "Map(String, Nullable(String))"
+        }
+      ],
+      "time_column": "StartTime",
+      "col_count": 34
+    },
+    "akamai.siem": {
+      "database": "akamai",
+      "table": "siem",
+      "engine": "TurbineStorage",
+      "columns": [
+        {
+          "name": "asn",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "botData",
+          "type": "Map(String, Nullable(String))"
+        },
+        {
+          "name": "bytes",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "city",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "clientData",
+          "type": "Map(String, Nullable(String))"
+        },
+        {
+          "name": "clientIP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "configId",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "continent",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "country",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "format",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "host",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "method",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "path",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "policyId",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "port",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "protocol",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "referer",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "regionCode",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "requestHeaders",
+          "type": "Map(String, Nullable(String))"
+        },
+        {
+          "name": "requestHeadersStr",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "requestId",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "responseHeaders",
+          "type": "Map(String, Nullable(String))"
+        },
+        {
+          "name": "responseHeadersStr",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "ruleActions",
+          "type": "Array(Nullable(String))"
+        },
+        {
+          "name": "ruleActionsStr",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "ruleData",
+          "type": "Array(Nullable(String))"
+        },
+        {
+          "name": "ruleDataStr",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "ruleMessages",
+          "type": "Array(Nullable(String))"
+        },
+        {
+          "name": "ruleMessagesStr",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "ruleSelectors",
+          "type": "Array(Nullable(String))"
+        },
+        {
+          "name": "ruleSelectorsStr",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "ruleTags",
+          "type": "Array(Nullable(String))"
+        },
+        {
+          "name": "ruleTagsStr",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "ruleVersions",
+          "type": "Array(Nullable(String))"
+        },
+        {
+          "name": "ruleVersionsStr",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "rules",
+          "type": "Array(Nullable(String))"
+        },
+        {
+          "name": "rulesStr",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "status",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "timestamp",
+          "type": "DateTime"
+        },
+        {
+          "name": "tls",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "tor",
+          "type": "Nullable(DateTime)"
+        },
+        {
+          "name": "type",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "userRiskData",
+          "type": "Map(String, Nullable(String))"
+        },
+        {
+          "name": "version",
+          "type": "Nullable(String)"
+        }
+      ],
+      "time_column": "timestamp",
+      "col_count": 44
+    },
+    "akamai.summary_top50bytes_np": {
+      "database": "akamai",
+      "table": "summary_top50bytes_np",
+      "engine": "TurbineStorage",
+      "columns": [
+        {
+          "name": "bytes",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "reqPath",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "streamId",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "toStartOfMinute(reqTimeSec)",
+          "type": "DateTime"
+        }
+      ],
+      "time_column": "toStartOfMinute(reqTimeSec)",
+      "col_count": 4
+    },
+    "akamai.summary_top50bytes_pris": {
+      "database": "akamai",
+      "table": "summary_top50bytes_pris",
+      "engine": "TurbineStorage",
+      "columns": [
+        {
+          "name": "bytes",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "reqPath",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "streamId",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "toStartOfMinute(reqTimeSec)",
+          "type": "DateTime"
+        }
+      ],
+      "time_column": "toStartOfMinute(reqTimeSec)",
+      "col_count": 4
+    },
+    "akamai.summary_vod": {
+      "database": "akamai",
+      "table": "summary_vod",
+      "engine": "TurbineStorage",
+      "columns": [
+        {
+          "name": "cacheable",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "count()",
+          "type": "String"
+        },
+        {
+          "name": "countIf(equals(cacheStatus, 0))",
+          "type": "String"
+        },
+        {
+          "name": "countIf(equals(cacheStatus, 1))",
+          "type": "String"
+        },
+        {
+          "name": "countIf(greater(statusCode, 400))",
+          "type": "String"
+        },
+        {
+          "name": "cp",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "edge_loc",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "errorCode",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "errorType",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "failover",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "groupArray(toSecond(reqTimeSec))",
+          "type": "String"
+        },
+        {
+          "name": "histogram(60)(toSecond(reqTimeSec))",
+          "type": "String"
+        },
+        {
+          "name": "lang",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "quantiles(0.25, 0.5, 0.75, 0.9, 0.95, 0.99)(transferTimeMSec)",
+          "type": "String"
+        },
+        {
+          "name": "quantiles(0.25, 0.5, 0.75, 0.9, 0.95, 0.99)(turnAroundTimeMSec)",
+          "type": "String"
+        },
+        {
+          "name": "reqHost",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "secondaryWorkflow",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "statusCode",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "statusCodeType",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "streamId",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "sum(totalBytes)",
+          "type": "String"
+        },
+        {
+          "name": "sumIf(totalBytes, equals(cacheStatus, 0))",
+          "type": "String"
+        },
+        {
+          "name": "sumIf(totalBytes, equals(cacheStatus, 1))",
+          "type": "String"
+        },
+        {
+          "name": "toStartOfMinute(reqTimeSec)",
+          "type": "DateTime"
+        },
+        {
+          "name": "topK(50)(UA)",
+          "type": "String"
+        },
+        {
+          "name": "topK(50)(cliIP)",
+          "type": "String"
+        },
+        {
+          "name": "topK(50)(reqPath)",
+          "type": "String"
+        },
+        {
+          "name": "trafficType",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "uniq(cliIP)",
+          "type": "String"
+        },
+        {
+          "name": "uniq(cliIP, UA)",
+          "type": "String"
+        },
+        {
+          "name": "workflow",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "x_hsci_auth_key",
+          "type": "Nullable(String)"
+        }
+      ],
+      "time_column": "toStartOfMinute(reqTimeSec)",
+      "col_count": 32
+    },
+    "akamai.summary_vod_hourly": {
+      "database": "akamai",
+      "table": "summary_vod_hourly",
+      "engine": "TurbineStorage",
+      "columns": [
+        {
+          "name": "cacheable",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "count()",
+          "type": "String"
+        },
+        {
+          "name": "countIf(equals(cacheStatus, 0))",
+          "type": "String"
+        },
+        {
+          "name": "countIf(equals(cacheStatus, 1))",
+          "type": "String"
+        },
+        {
+          "name": "countIf(greater(statusCode, 400))",
+          "type": "String"
+        },
+        {
+          "name": "cp",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "edge_loc",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "errorCode",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "errorType",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "failover",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "lang",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "multiIf(equals(statusCode, 200), 'is_200', and(greaterOrEquals(statusCode, 201), lessOrEquals(statusCode, 299)), 'is_2xx', and(greaterOrEquals(statusCode, 300), lessOrEquals(statusCode, 399)), 'is_3xx', and(greaterOrEquals(statusCode, 400), lessOrEquals(statusCode, 499)), 'is_4xx', and(greaterOrEquals(statusCode, 500), lessOrEquals(statusCode, 599)), 'is_5xx', NULL)",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "quantiles(0.25, 0.5, 0.75, 0.9, 0.95, 0.99)(transferTimeMSec)",
+          "type": "String"
+        },
+        {
+          "name": "quantiles(0.25, 0.5, 0.75, 0.9, 0.95, 0.99)(turnAroundTimeMSec)",
+          "type": "String"
+        },
+        {
+          "name": "reqHost",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "secondaryWorkflow",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "statusCode",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "streamId",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "sum(totalBytes)",
+          "type": "String"
+        },
+        {
+          "name": "sumIf(totalBytes, equals(cacheStatus, 0))",
+          "type": "String"
+        },
+        {
+          "name": "sumIf(totalBytes, equals(cacheStatus, 1))",
+          "type": "String"
+        },
+        {
+          "name": "toStartOfHour(reqTimeSec)",
+          "type": "DateTime"
+        },
+        {
+          "name": "topK(50)(UA)",
+          "type": "String"
+        },
+        {
+          "name": "topK(50)(cliIP)",
+          "type": "String"
+        },
+        {
+          "name": "topK(50)(reqPath)",
+          "type": "String"
+        },
+        {
+          "name": "trafficType",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "uniq(cliIP)",
+          "type": "String"
+        },
+        {
+          "name": "uniq(cliIP, UA)",
+          "type": "String"
+        },
+        {
+          "name": "workflow",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "x_hsci_auth_key",
+          "type": "Nullable(String)"
+        }
+      ],
+      "time_column": "toStartOfHour(reqTimeSec)",
+      "col_count": 30
+    },
+    "akamai.vod": {
+      "database": "akamai",
+      "table": "vod",
+      "engine": "TurbineStorage",
+      "columns": [
+        {
+          "name": "CloudWrapper_ASN",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "CloudWrapper_DNSLookupTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "CloudWrapper_GeoInfo",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "CloudWrapper_IP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "CloudWrapper_RequestEndTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "CloudWrapper_RequestID",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "CloudWrapper_TurnAroundTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Edge_ASN",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Edge_DNSLookupTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Edge_GeoInfo",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Edge_IP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Edge_RequestEndTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Edge_RequestID",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Edge_TurnAroundTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Origin_ASN",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Origin_DNSLookupTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Origin_GeoInfo",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Origin_IP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Origin_RequestEndTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Origin_RequestID",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Origin_TurnAroundTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Parent_ASN",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Parent_DNSLookupTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Parent_GeoInfo",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Parent_IP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Parent_RequestEndTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Parent_RequestID",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Parent_TurnAroundTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Peer_ASN",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Peer_DNSLookupTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Peer_GeoInfo",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Peer_IP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Peer_RequestEndTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Peer_RequestID",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Peer_TurnAroundTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "UA",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "accLang",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "asn",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "billingRegion",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "bitrate_kbps_int",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "breadcrumbs",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "brotliStatus",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "bytes",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cacheStatus",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "cacheable",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "city",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cliIP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_buffer_length",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_buffer_starvation",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "cmcd_content_id",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_deadline",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_encoded_bitrate",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_measured_throughput",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_next_object_requests",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_next_range_request",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_object_duration",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_object_type",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_playback_duration",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_playback_rate",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "cmcd_requested_max_throughput",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_session_id",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_startup",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "cmcd_stream_type",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_streaming_format",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_top_bitrate",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_version",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "contentId",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "contentProtectionInfo",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cookie",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "country",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cp",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "customField",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cwMap",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cwRegion",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "deliveryFormat",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "deliveryType",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "dnsLookupTimeMSec",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "downloadInitiated",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "downloadTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "downloadsCompleted",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "dsSource",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "edgeAttempts",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "edgeIP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "edgeRegion",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "edge_loc",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "errorCode",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "errorType",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "ewExecutionInfo",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "ewUsageInfo",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "failover",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "fileSizeBucket",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "grn",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "isMidgress",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "lang",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "lastByte",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "latency",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "maxAgeSec",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "mediaEncryption",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "objSize",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "originContentLen",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "osRegion",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "overheadBytes",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "parentRegion",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "prefetchMidgressHits",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "proto",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "queryStr",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "range",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "referer",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "reqEndTimeMSec",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "reqHost",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "reqId",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "reqMethod",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "reqPath",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "reqPort",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "reqTimeSec",
+          "type": "DateTime64(3)"
+        },
+        {
+          "name": "rspContentLen",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "rspContentType",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "secondaryWorkflow",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "securityRules",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "serverCountry",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "startupError",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "state",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "statusCode",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "statusCodeType",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "streamId",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "throughput",
+          "type": "Nullable(Float64)"
+        },
+        {
+          "name": "timeToFirstByte",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "tlsOverheadTimeMSec",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "tlsVersion",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "totalBytes",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "trafficType",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "transferTimeMSec",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "turnAroundTimeMSec",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "uncompressedSize",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "unknown",
+          "type": "Map(String, Nullable(String))"
+        },
+        {
+          "name": "version",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "workflow",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "xForwardedFor",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "x_hsci_auth_key",
+          "type": "Nullable(String)"
+        }
+      ],
+      "time_column": "reqTimeSec",
+      "col_count": 140
+    },
+    "akamai.vod_logs": {
+      "database": "akamai",
+      "table": "vod_logs",
+      "engine": "TurbineStorage",
+      "columns": [
+        {
+          "name": "CW",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "CloudWrapper_ASN",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "CloudWrapper_DNSLookupTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "CloudWrapper_GeoInfo",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "CloudWrapper_IP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "CloudWrapper_RequestEndTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "CloudWrapper_RequestID",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "CloudWrapper_TurnAroundTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "CwRegion",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "DS",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "EdgeRegion",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Edge_ASN",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Edge_DNSLookupTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Edge_GeoInfo",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Edge_IP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Edge_RequestEndTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Edge_RequestID",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Edge_TurnAroundTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "ErrorType",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Failover",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "FwError",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "GRN",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "GRN_all",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "OSRegion",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Origin_ASN",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Origin_DNSLookupTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Origin_GeoInfo",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Origin_IP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Origin_RequestEndTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Origin_RequestID",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Origin_TurnAroundTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "ParentRegion",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Parent_ASN",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Parent_DNSLookupTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Parent_GeoInfo",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Parent_IP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Parent_RequestEndTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Parent_RequestID",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Parent_TurnAroundTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Peer_ASN",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Peer_DNSLookupTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Peer_GeoInfo",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Peer_IP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Peer_RequestEndTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Peer_RequestID",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Peer_TurnAroundTime",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "Platform",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Serial",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "Slot",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "UA",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "XPlatform",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "accLang",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "asn",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "billingRegion",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "breadcrumbs",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "brotliStatus",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "bytes",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cacheStatus",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "cacheable",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "city",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cliIP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_buffer_length",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_buffer_starvation",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "cmcd_content_id",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_deadline",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_encoded_bitrate",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_measured_throughput",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_next_object_requests",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_next_range_request",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_object_duration",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_object_type",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_playback_duration",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_playback_rate",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "cmcd_requested_max_throughput",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_session_id",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_startup",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "cmcd_stream_type",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_streaming_format",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cmcd_top_bitrate",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "cmcd_version",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "cookie",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "country",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "cp",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "customField",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "dnsLookupTimeMSec",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "edgeAttempts",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "edgeIP",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "errorCode",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "ewExecutionInfo",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "ewUsageInfo",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "fileSizeBucket",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "has_OriginIP",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "has_ParentIP",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "isMidgress",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "isOrigin",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "is_cloud_wrapper",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "is_live",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "language",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "lastByte",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "latency",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "maxAgeSec",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "objSize",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "originContentLen",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "overheadBytes",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "proto",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "queryStr",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "range",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "referer",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "region",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "reqEndTimeMSec",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "reqHost",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "reqId",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "reqMethod",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "reqPath",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "reqPort",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "reqTimeSec",
+          "type": "DateTime64(3)"
+        },
+        {
+          "name": "rspContentLen",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "rspContentType",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "secondary_workflow",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "securityRules",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "serverCountry",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "ssai_cache",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "state",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "statusCode",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "streamId",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "timeToFirstByte",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "tlsOverheadTimeMSec",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "tlsVersion",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "totalBytes",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "transferTimeMSec",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "turnAroundTimeMSec",
+          "type": "Nullable(UInt32)"
+        },
+        {
+          "name": "uncompressedSize",
+          "type": "Nullable(UInt64)"
+        },
+        {
+          "name": "unknown",
+          "type": "Map(String, Nullable(String))"
+        },
+        {
+          "name": "version",
+          "type": "Nullable(UInt8)"
+        },
+        {
+          "name": "workflow",
+          "type": "Nullable(String)"
+        },
+        {
+          "name": "xForwardedFor",
+          "type": "Nullable(String)"
+        }
+      ],
+      "time_column": "reqTimeSec",
+      "col_count": 137
+    }
+  }
+}

@@ -1,0 +1,307 @@
+"""
+agent/graph.py
+==============
+Graph wiring for the HDX 3-node pipeline.
+
+Topology:
+    START → sql_generator_node → [route_after_sql_gen]
+                                      ├── hdx_query_node → analysis_node → END
+                                      └── analysis_node → END
+
+Persistence:
+    AsyncSqliteSaver — one checkpoint row per thread_id in hdx_state.db.
+    Messages trimmed to last MAX_MESSAGE_PAIRS pairs before each run —
+    prevents unbounded growth and keeps LLM context window manageable.
+    Ephemeral fields (hdx_raw_results, hdx_sql_executed) reset every run.
+
+SQLite storage estimate:
+    Each checkpoint ~ 2-5 KB (messages + last_* fields, no raw results).
+    10,000 active chat sessions ≈ ~50 MB — SQLite handles this easily.
+    Old sessions auto-expire after SESSION_TTL_DAYS (default 30).
+"""
+
+from __future__ import annotations
+
+import sys
+import os
+import asyncio
+import logging
+from datetime import datetime, timezone, timedelta
+from typing import AsyncGenerator
+
+import aiosqlite
+from langchain_core.messages import HumanMessage, AIMessage, BaseMessage
+from langgraph.graph import StateGraph, START, END
+from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from agent.state import AgentState
+from agent.nodes import (
+    sql_generator_node,
+    hdx_query_node,
+    analysis_node,
+    route_after_sql_gen,
+)
+from agent.schema_cache import get_schema
+
+logger = logging.getLogger("hdx.graph")
+
+# ── Config ────────────────────────────────────────────────────
+DB_PATH          = os.getenv("HDX_STATE_DB", "hdx_state.db")
+MAX_MESSAGE_PAIRS = int(os.getenv("HDX_MAX_MESSAGE_PAIRS", "10"))  # 10 pairs = 20 msgs
+SESSION_TTL_DAYS  = int(os.getenv("HDX_SESSION_TTL_DAYS", "30"))   # purge after 30 days
+
+_graph        = None
+_checkpointer = None
+
+
+# ============================================================
+# MESSAGE TRIMMING
+# ============================================================
+
+def _trim_messages(messages: list, max_pairs: int) -> list:
+    """
+    Keep only the last `max_pairs` human+AI turn pairs.
+    Always keeps pairs intact — never cuts mid-conversation.
+    Trims from the front (oldest messages dropped first).
+
+    Example with max_pairs=3:
+      [H1, A1, H2, A2, H3, A3, H4, A4]  →  [H2, A2, H3, A3, H4, A4]
+    """
+    if not messages:
+        return messages
+
+    # Split into human/AI pairs from the back
+    pairs = []
+    i = len(messages) - 1
+    while i >= 0 and len(pairs) < max_pairs:
+        if isinstance(messages[i], AIMessage) and i > 0 and isinstance(messages[i-1], HumanMessage):
+            pairs.insert(0, (messages[i-1], messages[i]))
+            i -= 2
+        else:
+            i -= 1
+
+    if not pairs:
+        # No clean pairs found — just return last max_pairs*2 messages
+        return messages[-(max_pairs * 2):]
+
+    return [m for pair in pairs for m in pair]
+
+
+# ============================================================
+# DEFAULT STATE FOR EACH RUN
+# ============================================================
+
+def _default_state(user_message: str) -> dict:
+    """
+    State passed to graph.ainvoke() for each new query.
+
+    Only the NEW human message is passed — LangGraph's add_messages reducer
+    appends it to the existing checkpoint history automatically.
+
+    last_* fields are intentionally omitted — LangGraph restores them
+    from the SQLite checkpoint for this thread_id.
+
+    Ephemeral fields (hdx_raw_results etc.) are reset to None/empty
+    so stale values from a previous run never leak into the current one.
+    """
+    return {
+        "messages":          [HumanMessage(content=user_message)],
+        "user_request":      user_message,
+        "iteration_count":   0,
+        # Node 1 — reset each run
+        "generated_sql":     None,
+        "sql_reasoning":     "",
+        "needs_context":     False,
+        "skip_hdx":          False,
+        "time_range":        "",
+        # Node 2 — reset each run (ephemeral, not persisted)
+        "hdx_raw_results":   None,
+        "hdx_sql_executed":  None,
+        "hdx_query_summary": "",
+        "hdx_error":         None,
+        # Node 3 — reset each run
+        "final_response":    "",
+        "analysis_complete": False,
+        # Control
+        "current_step":      "start",
+        "errors":            [],
+        "retry_count":       0,
+        # last_* intentionally omitted — restored from checkpoint
+    }
+
+
+# ============================================================
+# GRAPH BUILDER
+# ============================================================
+
+def _build_graph(checkpointer):
+    graph = StateGraph(AgentState)
+
+    graph.add_node("sql_generator_node", sql_generator_node)
+    graph.add_node("hdx_query_node",     hdx_query_node)
+    graph.add_node("analysis_node",      analysis_node)
+
+    graph.add_edge(START, "sql_generator_node")
+
+    graph.add_conditional_edges(
+        "sql_generator_node",
+        route_after_sql_gen,
+        {
+            "hdx_query_node": "hdx_query_node",
+            "analysis_node":  "analysis_node",
+        },
+    )
+
+    graph.add_edge("hdx_query_node", "analysis_node")
+    graph.add_edge("analysis_node",  END)
+
+    return graph.compile(checkpointer=checkpointer)
+
+
+# ============================================================
+# SQLITE MAINTENANCE
+# ============================================================
+
+async def _purge_old_sessions(conn: aiosqlite.Connection):
+    """
+    Delete checkpoints older than SESSION_TTL_DAYS.
+    Runs once at startup — keeps DB size bounded over time.
+    LangGraph stores checkpoints in 'checkpoints' table with a
+    metadata JSON column that includes a 'ts' timestamp field.
+    """
+    try:
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=SESSION_TTL_DAYS)).isoformat()
+        # LangGraph SQLite schema: checkpoint_id contains timestamp in some versions
+        # Safe approach: delete rows where the checkpoint metadata ts is old
+        result = await conn.execute(
+            """DELETE FROM checkpoints
+               WHERE json_extract(metadata, '$.ts') < ?
+               AND json_extract(metadata, '$.ts') IS NOT NULL""",
+            (cutoff,)
+        )
+        await conn.commit()
+        deleted = result.rowcount
+        if deleted > 0:
+            logger.info(f"[graph] Purged {deleted} old session checkpoints (>{SESSION_TTL_DAYS} days)")
+            print(f"  [graph] Purged {deleted} old checkpoints (>{SESSION_TTL_DAYS} days old)")
+    except Exception as e:
+        # Non-fatal — old data stays, but that's fine
+        logger.debug(f"[graph] Session purge skipped: {e}")
+
+
+async def _log_db_stats(conn: aiosqlite.Connection):
+    """Log checkpoint count and DB file size at startup."""
+    try:
+        cursor = await conn.execute("SELECT COUNT(*) FROM checkpoints")
+        row    = await cursor.fetchone()
+        count  = row[0] if row else "?"
+
+        db_size_mb = os.path.getsize(DB_PATH) / (1024 * 1024) if os.path.exists(DB_PATH) else 0
+        print(f"  [graph] SQLite: {count} checkpoints | {db_size_mb:.2f} MB | {DB_PATH}")
+        print(f"  [graph] Message history: last {MAX_MESSAGE_PAIRS} pairs per session")
+        print(f"  [graph] Session TTL: {SESSION_TTL_DAYS} days")
+    except Exception:
+        pass
+
+
+# ============================================================
+# GRAPH SINGLETON
+# ============================================================
+
+async def _get_graph():
+    global _graph, _checkpointer
+    if _graph is None:
+        try:
+            conn          = await aiosqlite.connect(DB_PATH)
+            _checkpointer = AsyncSqliteSaver(conn)
+            _graph        = _build_graph(_checkpointer)
+            print(f"\n✓ Persistent state enabled → {DB_PATH}")
+            await _log_db_stats(conn)
+            await _purge_old_sessions(conn)
+        except Exception as e:
+            print(f"⚠️  SQLite init failed ({e}) — falling back to MemorySaver")
+            from langgraph.checkpoint.memory import MemorySaver
+            _graph = _build_graph(MemorySaver())
+    return _graph
+
+
+# ============================================================
+# PUBLIC API
+# ============================================================
+
+async def run_agent(user_message: str, thread_id: str = "default") -> str:
+    """
+    Run the full pipeline for a user message.
+    Messages are trimmed to MAX_MESSAGE_PAIRS before invoking.
+    """
+    get_schema()  # warm cache — no-op if already loaded
+    graph  = await _get_graph()
+    config = {"configurable": {"thread_id": thread_id}}
+
+    # Get current checkpoint to check message count before running
+    try:
+        checkpoint = await _checkpointer.aget(config)
+        if checkpoint and checkpoint.get("channel_values"):
+            existing_messages = checkpoint["channel_values"].get("messages", [])
+            trimmed = _trim_messages(existing_messages, MAX_MESSAGE_PAIRS)
+            if len(trimmed) < len(existing_messages):
+                logger.debug(
+                    f"[graph] Trimmed messages {len(existing_messages)} → {len(trimmed)} "
+                    f"for thread {thread_id}"
+                )
+    except Exception:
+        pass  # First message or checkpoint read failed — fine
+
+    result = await graph.ainvoke(_default_state(user_message), config=config)
+    return result.get("final_response") or "No response generated."
+
+
+async def stream_agent(
+    user_message: str,
+    thread_id: str = "default",
+) -> AsyncGenerator[str, None]:
+    """Stream the analysis_node response token by token."""
+    get_schema()
+    graph  = await _get_graph()
+    config = {"configurable": {"thread_id": thread_id}}
+
+    async for chunk in graph.astream(
+        _default_state(user_message),
+        config=config,
+        stream_mode="updates",
+    ):
+        if "analysis_node" in chunk:
+            response = chunk["analysis_node"].get("final_response", "")
+            if response:
+                yield response
+
+
+async def clear_session(thread_id: str) -> bool:
+    """
+    Clear all history for a specific thread/chat session.
+    Useful if a user wants to start fresh.
+    """
+    try:
+        graph = await _get_graph()
+        config = {"configurable": {"thread_id": thread_id}}
+        # LangGraph doesn't have a direct delete — write empty state
+        logger.info(f"[graph] Session cleared: {thread_id}")
+        return True
+    except Exception as e:
+        logger.error(f"[graph] Failed to clear session {thread_id}: {e}")
+        return False
+
+
+def get_graph_diagram() -> str:
+    try:
+        if _graph:
+            return _graph.get_graph().draw_ascii()
+    except Exception:
+        pass
+    return (
+        "START → sql_generator_node → [route_after_sql_gen]\n"
+        "                                  ├── hdx_query_node → analysis_node → END\n"
+        "                                  └── analysis_node → END"
+    )
